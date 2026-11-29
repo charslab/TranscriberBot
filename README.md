@@ -1,81 +1,50 @@
-# Transcriber Bot
+# TranscriberBot
 
-[![Generic badge](https://img.shields.io/badge/Bot-@Transcriber_bot-0d86d7.svg)](https://t.me/Transcriber_bot)
-[![Generic badge](https://img.shields.io/badge/News-@Transcriber_botNewsChannel-0d86d7.svg)](https://t.me/Transcriber_botNewsChannel)
+[![Bot](https://img.shields.io/badge/Bot-@Transcriber__bot-0d86d7.svg)](https://t.me/Transcriber_bot)
+[![News](https://img.shields.io/badge/News-@Transcriber__botNewsChannel-0d86d7.svg)](https://t.me/Transcriber_botNewsChannel)
+[![Support](https://img.shields.io/badge/Support-@transcribersupport__bot-0d86d7.svg)](https://t.me/transcribersupport_bot)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-## Quick Start
+**TranscriberBot** is an open-source Telegram bot that transcribes **voice messages, audio files, video notes, and audio/video documents** into text, and extracts **QR codes** and **text (OCR)** from images — in private chats, groups, and channels.
 
-1. Create your own Telegram bot from @BotFather and take the bot token
+---
 
-2. Edit the file **config/telegram.json**
+## Features
 
-   ```json
-   {
-   	  "username": "BOT USERNAME",
-   	  "token": "BOT TOKEN",
-   	  "admins": [ "YOUR TELEGRAM ID" ]
-   }
-   ```
+- **Audio & Video Transcription** — Supports Telegram voice notes, audio files, round video notes, and document attachments (`.3gpp`, `.m4a`, `.ogg`, `.ogx`, `.opus`, `.wav`, `.avi`, `.mkv`, `.mp4`, `.ogv`, `.webm`) up to 20 MB.
+- **Live Streaming & Stop Control** — Updates transcriptions progressively chunk by chunk, splits long texts automatically across replies, and provides an inline **Stop** button to cancel ongoing tasks.
+- **24 Languages + Localized UI** — Per-chat speech recognition across 24 languages (with 5 translated bot UI languages: English, Italian, German, Spanish, and Brazilian Portuguese).
+- **Offline QR Code & OCR** — Decodes QR codes and extracts text from images offline using `zbarlight` and Tesseract OCR, with independent toggles for groups and channels.
+- **Free & Premium Backends** — Uses Wit.ai on the Free plan and Whisper (up to 10 minutes per file, with automatic Wit.ai fallback) on the Premium plan (`/premium`).
+- **Privacy First** — Media files are deleted immediately after processing; only the Telegram `chat_id` and per-chat preferences are stored.
 
-3. Create your own Wit token on [Wit website](https://wit.ai/docs/quickstart)
+---
 
-4. Edit the file **config/wit.json** (for example with italian token)
+## Using the Bot on Telegram
 
-   ```json
-   {
-   	"it-IT": "WIT TOKEN FOR Italian"
-   }
-   ```
+1. Open [`@Transcriber_bot`](https://t.me/Transcriber_bot) and press **Start** (or add it to a group/channel).
+2. Send or forward any voice message, audio/video file, or photo.
+3. Switch languages anytime with commands like `/english`, `/italian`, `/spanish`, or check the active language with `/lang`.
 
-   You can repeat the points 3 and 4 for support multiple languages.
+### User Documentation
+- **[User Guide](docs/user-guide.md)** — Full walkthrough of all features, group setup, Free vs. Premium, and privacy.
+- **[Commands Reference](docs/commands.md)** — Complete list of user commands, permission rules, and all 24 language commands.
+- **[FAQ & Troubleshooting](docs/faq.md)** — Solutions to common questions and limits.
 
-   You can test if your token is working by running: `python src/audiotools/speech.py wit_api_key some_file.mp3 transcription.txt`
+---
 
-5. Create your own Yandex translate token on [Yandex website](https://tech.yandex.com/translate/)
+## Self-Hosting & Contributing
 
-6. Edit the file **config/yandex.json**
+Want to run your own instance or contribute to the project?
 
-   ```json
-   {
-   	"translate_key": "YOUR YANDEX TOKEN"
-   }
-   ```
+- **[Self-Hosting, Configuration & Administration](docs/self-hosting.md)** — Docker (`ghcr.io` / `run.sh`) and Python `virtualenv` setup, `config/*.json` reference, bot admin commands (`/users`, `/stats`, `/broadcast`), and Whisper backend integration.
+- **[Contributing Guide](CONTRIBUTING.md)** — Project structure, running tests, adding UI translations (`values/strings_*.xml`), and submitting Pull Requests.
+- **[Documentation Hub](docs/README.md)** — Index of all guides.
 
-## Running with Docker
+---
 
-We provide prebuilt images on [ghcr.io](https://github.com/charslab/TranscriberBot/pkgs/container/transcriberbot).
-See **[run.sh](https://github.com/charslab/TranscriberBot/blob/developement/run.sh)** to start a docker container with the latest release.
+## Support & License
 
-Altenratevely, you can build the image from the Dockerfile with **[build.sh](https://github.com/charslab/TranscriberBot/blob/developement/build.sh)** 
-
-In **[run.sh](https://github.com/charslab/TranscriberBot/blob/developement/run.sh)**, the docker directories **config**, **data** and **values** are binding with the repository directory.
-If you want to edit the files in the configuration directories you can do this simply by stopping the container.
-As soon as you finish editing the files, just restart the container to make them active.
-
-
-## Running with virtualenv
-
-Tested with: `python 3.12.0`
-
-First, install the required dependencies (Ubuntu):
-
-```bash
-sudo apt install tesseract-ocr libtesseract-dev libleptonica-dev libpython3-dev libzbar-dev
-```
-Create a virtual environment and install the required packages:
-
-```bash
-python3 -m venv transcriber-bot
-source transcriber-bot/bin/activate
-pip install -r requirements.txt
-```
-Run the bot:
-
-```
-cd src
-python3 main.py
-```
-
-
-
-
+- **News & Updates:** [`@Transcriber_botNewsChannel`](https://t.me/Transcriber_botNewsChannel)
+- **Support & Feedback:** [`@transcribersupport_bot`](https://t.me/transcribersupport_bot)
+- **License:** Distributed under the [GNU General Public License v3.0](LICENSE).
