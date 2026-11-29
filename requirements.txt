@@ -6,5 +6,5 @@ tesserocr
 pydub
 zbarlight
 requests
-sentry-sdk
+sentry-sdk<3
 audioread
